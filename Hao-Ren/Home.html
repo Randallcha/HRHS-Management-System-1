@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hao Ren Hao Shi - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Building a Stronger, More Inclusive Society</h1>
+            <p>At HAO REN HAO SHI, we believe that everyone deserves the opportunity to thrive. Through our dedicated programs and compassionate community, we work tirelessly to support those in need and foster a spirit of giving and solidarity.</p>
+        </div>
+    </section>
+
+    <section class="mission">
+        <h2>Our Mission</h2>
+        <p>To provide essential support and resources to vulnerable individuals and families, empowering them to overcome challenges and build a brighter future. We are committed to transparency, integrity, and impactful action in every project we undertake.</p>
+    </section>
+
+    <section id="volunteer-map-section" class="map-integration-wrapper">
+        <h2 class="section-title">Volunteer Availability Map</h2>
+        <div class="map-main-container">
+            <div class="map-section" id="map-container">
+                <div class="legend">
+                    <div class="legend-item"><span class="dot high"></span> = High Availability</div>
+                    <div class="legend-item"><span class="dot moderate"></span> = Moderate Availability</div>
+                    <div class="legend-item"><span class="dot low"></span> = Low / Full</div>
+                </div>
+            </div>
+            <div class="details-section">
+                <div id="placeholder" class="placeholder-text">Select a location on the map to view details.</div>
+                <div id="details-content" class="details-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="Patrons">
+        <h2>Our Partners</h2>
+        <div class="Patron-logos">
+            <img src="https://www.temasek.com.sg/content/dam/temasek-corporate/logos/logo-temasek.png" alt="Partner 1">
+            <img src="https://www.straitstimes.com/sites/default/files/styles/article_pictrure_780x520_/public/articles/2018/12/12/st_20181212_ltocbc12_4483753.jpg" alt="Partner 2">
+            <img src="https://www.dbs.com/iwov-resources/images/logos/dbs-logo-red.png" alt="Partner 3">
+            <img src="https://www.uobgroup.com/uobgroup/assets/images/common/uob-logo.png" alt="Partner 4">
+            <img src="https://www.singtel.com/content/dam/singtel/about-singtel/logos/singtel-logo.png" alt="Partner 5">
+        </div>
+    </section>
+
+    <section class="contact-us">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p><strong>Email:</strong> volunteer@haorenhaoshi.org</p>
+                <p><strong>Phone:</strong> +65 6789 1234</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeAuthModal()">✕</button>
+            <div class="auth-header">
+                <h2 id="auth-title" class="auth-title">Welcome Back</h2>
+                <p id="auth-subtitle" class="auth-subtitle">Sign in to join our community efforts</p>
+            </div>
+            <div id="auth-content"></div>
+            <div class="auth-switch-text">
+                <span id="auth-footer-text">New to Hao Ren Hao Shi?</span>
+                <button id="auth-footer-btn" class="auth-switch-link" onclick="toggleAuthMode()">Create an account</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeProfileModal()">✕</button>
+            <div class="auth-header"><h2 class="auth-title">My Profile</h2></div>
+            <div class="profile-stat-card">
+                <div class="stat-value" id="profile-hours-display">0</div>
+                <div class="stat-label">Volunteer Hours</div>
+            </div>
+            <div id="profile-details-content" class="profile-details-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

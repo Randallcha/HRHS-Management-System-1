@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hao Ren Hao Shi - Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <section class="leaderboard-section">
+        <h1 class="section-title">Community Hall of Fame</h1>
+        <p class="leaderboard-subtitle">Celebrating our top heroes making a difference in Singapore.</p>
+        
+        <div class="leaderboard-card">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th width="15%">Rank</th>
+                        <th width="55%">Volunteer Name</th>
+                        <th width="30%">Hours Contributed</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeAuthModal()">✕</button>
+            <div class="auth-header"><h2 id="auth-title" class="auth-title">Welcome Back</h2><p id="auth-subtitle" class="auth-subtitle">Sign in to join our community efforts</p></div>
+            <div id="auth-content"></div>
+            <div class="auth-switch-text"><span id="auth-footer-text">New to Hao Ren Hao Shi?</span><button id="auth-footer-btn" class="auth-switch-link" onclick="toggleAuthMode()">Create an account</button></div>
+        </div>
+    </div>
+
+    <div id="profile-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeProfileModal()">✕</button>
+            <div class="auth-header"><h2 class="auth-title">My Profile</h2></div>
+            <div class="profile-stat-card">
+                <div class="stat-value" id="profile-hours-display">0</div>
+                <div class="stat-label">Volunteer Hours</div>
+            </div>
+            <div id="profile-details-content" class="profile-details-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

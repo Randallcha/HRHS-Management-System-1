@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hao Ren Hao Shi - FAQ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <section class="faq-section">
+        <h1 class="faq-title">FAQ</h1>
+        <div class="faq-container">
+            <div class="faq-category">Map and Viewing Slots</div>
+            <button class="accordion">1. Why did a time slot disappear?</button>
+            <div class="panel"><p>If a session reaches 35 volunteers, the slot is automatically removed from the dropdown to prevent oversigning.</p></div>
+            <button class="accordion">2. Can I join a slot that is full?</button>
+            <div class="panel"><p>No. Once a session is full, it will no longer appear as an option.</p></div>
+
+            <div class="faq-category">Using the Sign-Up Form</div>
+            <button class="accordion">3. Can the venue/date/time be auto-filled?</button>
+            <div class="panel"><p>Yes. If choosing from the map, your selection will automatically fill in the form fields.</p></div>
+            <button class="accordion">4. I’m signing up for a group. Do all members need to fill the form?</button>
+            <div class="panel"><p>No. Only one person needs to fill the form for the whole group.</p></div>
+
+            <div class="faq-category">Automated Emails & Attendance</div>
+            <button class="accordion">5. Will I get a confirmation email immediately?</button>
+            <div class="panel"><p>Yes, you will receive a copy of your google form response along with reminders 1 day before the event.</p></div>
+            <button class="accordion">6. I didn’t get any emails. What should I do?</button>
+            <div class="panel"><p>Check your Spam or Promotions folder. If needed, submit the form again.</p></div>
+        </div>
+    </section>
+
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeAuthModal()">✕</button>
+            <div class="auth-header"><h2 id="auth-title" class="auth-title">Welcome Back</h2><p id="auth-subtitle" class="auth-subtitle">Sign in to join our community efforts</p></div>
+            <div id="auth-content"></div>
+            <div class="auth-switch-text"><span id="auth-footer-text">New to Hao Ren Hao Shi?</span><button id="auth-footer-btn" class="auth-switch-link" onclick="toggleAuthMode()">Create an account</button></div>
+        </div>
+    </div>
+    
+    <div id="profile-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeProfileModal()">✕</button>
+            <div class="auth-header"><h2 class="auth-title">My Profile</h2></div>
+            <div class="profile-stat-card"><div class="stat-value" id="profile-hours-display">0</div><div class="stat-label">Volunteer Hours</div></div>
+            <div id="profile-details-content" class="profile-details-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

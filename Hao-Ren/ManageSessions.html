@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hao Ren Hao Shi - Session Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .dashboard-container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn-add-session { background: #4f46e5; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .session-table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; }
+        .session-table th, .session-table td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .session-table th { background: #f3f4f6; color: #374151; font-weight: 800; }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .status-open { background: #d1fae5; color: #065f46; }
+        .status-full { background: #fee2e2; color: #991b1b; }
+        .action-btn { padding: 5px 10px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer; margin-right: 5px; }
+        .edit-modal-content { display: flex; flex-direction: column; gap: 15px; }
+    </style>
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Session Management</h1>
+            <button class="btn-add-session" onclick="openEditModal()">+ Add New Session</button>
+        </div>
+
+        <table class="session-table">
+            <thead>
+                <tr>
+                    <th>Location</th><th>Date</th><th>Time</th><th>Capacity</th><th>Status</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="session-table-body"></tbody>
+        </table>
+    </div>
+
+    <div id="edit-session-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeEditModal()">✕</button>
+            <div class="auth-header"><h2 class="auth-title">Edit Session</h2></div>
+            <form onsubmit="handleSessionSave(event)" class="edit-modal-content">
+                <input type="hidden" id="edit-loc-id">
+                <input type="hidden" id="edit-session-index">
+                <div class="auth-form-group"><label class="auth-label">Location Name</label>
+                    <select id="edit-location-select" class="auth-select">
+                        <option value="1">Jurong West</option>
+                        <option value="2">Bukit Timah</option>
+                        <option value="3">Tampines</option>
+                    </select>
+                </div>
+                <div class="auth-form-group"><label class="auth-label">Date String</label><input type="text" id="edit-date" class="auth-input" required></div>
+                <div class="auth-form-group"><label class="auth-label">Time String</label><input type="text" id="edit-time" class="auth-input" required></div>
+                <div class="auth-form-group"><label class="auth-label">Total Slots</label><input type="number" id="edit-total" class="auth-input" required></div>
+                <div class="auth-form-group"><label class="auth-label">Current Signups</label><input type="number" id="edit-current" class="auth-input" required></div>
+                <button type="submit" class="auth-btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="profile-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeProfileModal()">✕</button>
+            <div class="auth-header"><h2 class="auth-title">My Profile</h2></div>
+            <div id="profile-details-content" class="profile-details-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

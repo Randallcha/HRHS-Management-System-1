@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hao Ren Hao Shi - Volunteer Feedback</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .feedback-container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+        .feedback-header { margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 20px; }
+        .feedback-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .feedback-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee; transition: transform 0.2s; }
+        .feedback-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        .fb-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .fb-rating { font-weight: 900; color: #f59e0b; display: flex; align-items: center; gap: 5px; }
+        .fb-tag { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 700; text-transform: uppercase; }
+        .tag-event { background: #e0f2fe; color: #0284c7; }
+        .tag-logistics { background: #fef3c7; color: #d97706; }
+        .tag-appreciation { background: #dcfce7; color: #166534; }
+        .fb-text { color: #374151; font-size: 14px; line-height: 1.5; margin-bottom: 15px; font-style: italic; }
+        .fb-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #9ca3af; border-top: 1px solid #f3f4f6; padding-top: 10px; }
+        .fb-author { font-weight: 600; color: #4b5563; }
+    </style>
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <div class="feedback-container">
+        <div class="feedback-header">
+            <h1>Volunteer Feedback</h1>
+            <p>Recent reviews and suggestions from our community.</p>
+        </div>
+        <div id="feedback-grid" class="feedback-grid"></div>
+    </div>
+
+    <div id="profile-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <button class="close-auth" onclick="closeProfileModal()">✕</button>
+            <div class="auth-header"><h2 class="auth-title">My Profile</h2></div>
+            <div id="profile-details-content" class="profile-details-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
